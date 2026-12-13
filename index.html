@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#edf1f4">
+  <meta name="color-scheme" content="light">
+  <title>旋转式播种墙分拣机 · 三维交互展示</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23007975'/%3E%3Crect x='7' y='14' width='34' height='20' rx='10' fill='none' stroke='white' stroke-width='4'/%3E%3Cpath d='M21 20v8m6-8v8' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./viewer.css">
+  <script src="./three.js" defer></script>
+  <script src="./assembly.js" defer></script>
+  <script src="./studio.js" defer></script>
+  <script src="./viewer.js" defer></script>
+</head>
+<body>
+  <main id="stage">
+    <canvas id="model" tabindex="0" aria-label="旋转式播种墙分拣机三维模型" aria-describedby="help"></canvas>
+    <header id="top">
+      <div class="title-group">
+        <svg class="logomark" viewBox="0 0 52 52" fill="none" aria-hidden="true">
+          <g transform="rotate(-26 26 26)">
+            <path d="M35 13H17a13 13 0 0 0 0 26h18a13 13 0 0 0 0-26Z" stroke="currentColor" stroke-width="4.6"/>
+            <path d="M17 21v10M26 21v10M35 21v10" stroke="currentColor" stroke-linecap="round" stroke-width="4.2"/>
+            <path d="M33 13h2c3.1 0 6 1.1 8.3 3" stroke="#df9c32" stroke-linecap="round" stroke-width="4.6"/>
+          </g>
+        </svg>
+        <div><h1>旋转式播种墙分拣机</h1><div class="subtitle" lang="en">ROTARY SORTING SYSTEM</div></div>
+      </div>
+      <div class="spec"><span><b>20</b> 运动格口</span><i></i><span><b>36</b> 分拣料盒</span></div>
+    </header>
+    <div id="loading" role="status"><div class="orbit"></div><div id="message">正在载入整机模型</div></div>
+    <footer id="dock" hidden>
+      <div class="bar" role="group" aria-label="演示控制">
+        <button id="play" type="button" title="启动或暂停（空格）" aria-label="启动">
+          <span class="play-shape"><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path id="go" fill="currentColor" stroke="none" d="M6.5 4.68a1.23 1.23 0 0 1 1.87-1.05l12.02 7.32a1.23 1.23 0 0 1 0 2.1L8.37 20.37a1.23 1.23 0 0 1-1.87-1.05z"/>
+            <path id="pause" d="M8.1 5.4v13.2M15.9 5.4v13.2" stroke-width="3.9"/>
+            <path id="again" d="M4 10a8 8 0 1 1 1.65 7.6M4 4.8V10h5.3" stroke-width="2.3"/>
+          </svg></span>
+          <span id="play-label">启动</span>
+        </button>
+        <div class="time"><output id="now" for="position">00:00</output>
+          <input id="position" aria-label="演示进度" type="range" min="0" max="21" value="0" step="0.01">
+          <span id="total">00:21</span>
+        </div>
+        <div class="divider"></div>
+        <div class="speed-control">
+          <label for="speed" class="sr">运行速度</label>
+          <select id="speed" title="运行速度" aria-label="运行速度">
+            <option value=".25">0.25×</option><option value=".5">0.5×</option>
+            <option value=".75">0.75×</option><option value="1" selected>1×</option>
+            <option value="1.5">1.5×</option><option value="2">2×</option>
+          </select>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5.5 8 4.5 4 4.5-4"/></svg>
+        </div>
+        <div class="divider"></div>
+        <button type="button" id="reset" title="恢复初始视角（R）" aria-label="恢复初始视角">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.2 7.6 7.8-4.5 7.8 4.5v8.8L12 21l-7.8-4.6zM4.2 7.6l7.8 4.6 7.8-4.6M12 12.2V21"/></svg>
+          <span>视角复位</span>
+        </button>
+      </div>
+      <div id="help">
+        <span class="mouse"><svg viewBox="0 0 16 18" aria-hidden="true"><rect x="3" y="1" width="10" height="16" rx="5"/><path d="M8 4.4v3"/></svg>左键旋转</span>
+        <span class="mouse">滚轮缩放</span><span class="mouse">右键平移</span>
+        <span class="touch">单指旋转</span><span class="touch">双指缩放或平移</span>
+      </div>
+    </footer>
+    <noscript>请在浏览器中启用 JavaScript 以查看三维模型。</noscript>
+  </main>
+</body>
+</html>
